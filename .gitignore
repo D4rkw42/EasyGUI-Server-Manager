@@ -1,0 +1,28 @@
+# VS Code
+.vscode
+.VSCodeCounter
+
+# Git
+.git
+
+# Node
+/node_modules
+/dist
+
+package-lock.json
+*.tsbuildinfo
+
+**/*.js
+**/*.js.map
+**/*.d.ts
+**/*.d.ts.map
+
+# Environments
+.env
+
+# Storage
+/logs
+/data
+
+# General Unuseful Annotations...
+.annotations
