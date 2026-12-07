@@ -1,7 +1,7 @@
 {
   "name": "EasyGUI-Server-Manager",
   "version": "1.0.0",
-  "description": "Server para gerenciamento do licensiamento digital dos apps criados no ecossistema EasyGUI.",
+  "description": "Server para gerenciamento do licenciamento digital dos apps criados no ecossistema EasyGUI.",
   "keywords": [
     "api",
     "server",

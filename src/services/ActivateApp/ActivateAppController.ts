@@ -93,7 +93,7 @@ class ActivateAppController {
             // Produto ativado com sucesso // Ok
             return res.status(200).json({
                 message: "Produto ativado com sucesso!",
-                paylod: data.export.payload,
+                payload: data.export.payload,
                 token: data.export.token
             })
         } catch (err: unknown) {

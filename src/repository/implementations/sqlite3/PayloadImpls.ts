@@ -27,12 +27,12 @@ class SQLite3PayloadManagementRepository implements IPayloadManagementRepository
     SavePayload(payload: IPayload, token: string): boolean {
         // Comando no banco de dados
         let payloadST = sqlite3db.DB.prepare(`
-            INSERT INTO Payloads (product_install_id, token)
-            VALUES (?, ?);
+            INSERT INTO Payloads (product_install_id, launched_at, token)
+            VALUES (?, ?, ?);
         `)
 
         // Executa o comando e obtém o número de mudanças nas linhas
-        let changes = payloadST.run(payload.installID, token).changes
+        let changes = payloadST.run(payload.installID, payload.launchedAt, token).changes
 
         // Resultado bem sucedido se houve alguma mudança
         return changes !== 0

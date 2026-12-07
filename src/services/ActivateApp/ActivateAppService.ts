@@ -108,7 +108,7 @@ class ActivateAppService {
         if (products === null) {
             throw new ServerException(ActivateAppServiceException.UserAndProductMismatch, {
                 message: "Não foi possível realizar a ativação.",
-                cause: "O produto não pertence a este usuárioA."
+                cause: "O produto não pertence a este usuário."
             })
         }
 
@@ -117,7 +117,7 @@ class ActivateAppService {
         if (filtered.length === 0) {
             throw new ServerException(ActivateAppServiceException.UserAndProductMismatch, {
                 message: "Não foi possível realizar a ativação.",
-                cause: "O produto não pertence a este usuárioB."
+                cause: "O produto não pertence a este usuário."
             })
         }
 
@@ -176,7 +176,7 @@ class ActivateAppService {
             productManagementRepository.UpdateInstallInfo(product, props.installID, props.fingerprint) // atualiza informações de instalação
         
             // Payload com modo "online" + "token"
-            let payload = CreatePayload({ installID: props.installID, mode: "online" })
+            let payload = CreatePayload({ installID: props.installID, fingerprint: props.fingerprint })
             let token = GeneratePayloadToken(payload, license.secrets.privateKey)
 
             payloadManagementRepository.SavePayload(payload, token) // salva o payload no DB

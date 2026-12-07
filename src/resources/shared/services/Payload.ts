@@ -10,15 +10,11 @@ import { DateTime } from "luxon"
  */
 interface IPayload {
     installID: string
-    mode: PayloadMode
     launchedAt: string
-    expiresAt: string
+    fingerprint: string
     algorithm: string
     encoding: BufferEncoding
 }
-
-/** Modo de funcionamento do payload. */
-type PayloadMode = "online" | "offline"
 
 /**
  * Formato de dia e hora dos timestamps
@@ -30,38 +26,14 @@ const PAYLOAD_TIMESTAMP_FORMAT = "FFFF"
  */
 interface ICreatePayloadProps {
     installID: string
-    mode: PayloadMode
+    fingerprint: string
 }
 
 /** Algoritmos que precisam de null nas funções de hash */
 const NULL_METHOD_ALGORITHMS = ["ed25519", "ed448", "ml-dsa"]
 
-/**
- * Cria um payload com base nas informações passadas
- * 
- * @param props ``ICreatePayloadProps`` Propriedades necessárias: ``installID`` (``string``) - id de instalação do produto, ``mode`` - modo de licenciamento.
- * @return ``IPayload``
- */
-function CreatePayload(props: ICreatePayloadProps): IPayload {
-    let payload: any = {
-        installID: props.installID,
-        mode: props.mode
-    }
 
-    let config = OpenJsonConfig("config.json")
-    let payloadConfig = OpenJsonConfig("services/payload.json")
-
-    let launch = DateTime.local().setLocale(payloadConfig.timestamp.locale as string).setZone(config.timezone as string)
-    let expire = launch.plus({ days: payloadConfig.duration.days as number })
-
-    payload.launchedAt = launch.toFormat(PAYLOAD_TIMESTAMP_FORMAT)
-    payload.expiresAt = expire.toFormat(PAYLOAD_TIMESTAMP_FORMAT)
-
-    payload.algorithm = payloadConfig.algorithm as string
-    payload.encoding = payloadConfig.encoding as BufferEncoding
-
-    return payload as IPayload
-}
+//
 
 /**
  * Normaliza payloads para manter sempre o mesmo formato.
@@ -72,12 +44,38 @@ function CreatePayload(props: ICreatePayloadProps): IPayload {
 function NormalizePayloadShape(payload: IPayload): IPayload {
     return {
         installID: payload.installID,
-        mode: payload.mode,
         launchedAt: payload.launchedAt,
-        expiresAt: payload.expiresAt,
+        fingerprint: payload.fingerprint,
         algorithm: payload.algorithm,
         encoding: payload.encoding
     }
+}
+
+//
+
+/**
+ * Cria um payload com base nas informações passadas
+ * 
+ * @param props ``ICreatePayloadProps`` Propriedades necessárias: ``installID`` (``string``) - id de instalação do produto, ``mode`` - modo de licenciamento.
+ * @return ``IPayload``
+ */
+function CreatePayload(props: ICreatePayloadProps): IPayload {
+    let payload: any = {
+        installID: props.installID,
+        fingerprint: props.fingerprint
+    }
+
+    let config = OpenJsonConfig("config.json")
+    let payloadConfig = OpenJsonConfig("services/payload.json")
+
+    let launch = DateTime.local().setLocale(payloadConfig.timestamp.locale as string).setZone(config.timezone as string)
+
+    payload.launchedAt = launch.toFormat(PAYLOAD_TIMESTAMP_FORMAT)
+
+    payload.algorithm = payloadConfig.algorithm as string
+    payload.encoding = payloadConfig.encoding as BufferEncoding
+
+    return NormalizePayloadShape(payload) as IPayload
 }
 
 //

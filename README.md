@@ -1,1 +1,1 @@
-Server para gerenciamento do licensiamento digital dos apps criados no ecossistema EasyGUI.
+Server para gerenciamento do licenciamento digital dos apps criados no ecossistema EasyGUI.
