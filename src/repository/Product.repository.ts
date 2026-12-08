@@ -45,6 +45,15 @@ interface IProductSearchRepository {
      * @returns ``Array<Product>`` Lista de todos os produtos do usuário ou ``null`` caso ele não tenha produtos registrados.
      */
     FindUserProducts(user: User): Array<Product> | null
+
+    /**
+     * Retorna um produto por ID de instalação
+     * 
+     * @param installID ``string`` O ID de instalação a ser pesquisado
+     * @returns ``Product`` se o produto foi encontrado ou ``null`` caso contrário
+     * 
+     */
+    FindProductByInstallID(installID: string): Product | null
 }
 
 export type { IProductManagementRepository, IProductSearchRepository }

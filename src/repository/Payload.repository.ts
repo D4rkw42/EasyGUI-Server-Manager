@@ -2,7 +2,6 @@
 
 import IPayloadModel from "@database/models/IPayload.model.js"
 
-import Product from "@resources/types/Product.js"
 import { IPayload } from "@resources/shared/services/Payload.js"
 
 // Pesquisa de payloads
@@ -26,6 +25,16 @@ interface IPayloadManagementRepository {
      * @returns ``boolean`` Se a operação foi bem sucedida
      */
     SavePayload(payload: IPayload, token: string): boolean
+
+    /**
+     * Atualiza as informações de um Payload
+     * 
+     * @param payload ``Payload`` Payload a ser atualizado
+     * @param token ``token`` O token do referido Payload
+     * @returns ``boolean`` Se a operação foi bem sucedida
+     * 
+     */
+    UpdatePayload(payload: IPayload, token: string): boolean
 }
 
 export type { IPayloadSearchRepository, IPayloadManagementRepository }

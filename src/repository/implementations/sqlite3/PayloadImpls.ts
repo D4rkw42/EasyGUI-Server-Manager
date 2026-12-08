@@ -37,6 +37,18 @@ class SQLite3PayloadManagementRepository implements IPayloadManagementRepository
         // Resultado bem sucedido se houve alguma mudança
         return changes !== 0
     }
+
+    UpdatePayload(payload: IPayload, token: string): boolean {
+        let payloadST = sqlite3db.DB.prepare(`
+            UPDATE Payloads
+            SET launched_at = ?, token = ?
+            WHERE product_install_id = ?;
+        `)
+
+        let success = payloadST.run(payload.launchedAt, token, payload.installID).changes
+
+        return success != 0;
+    }
 }
 
 export { SQLite3PayloadSearchRepository, SQLite3PayloadManagementRepository }

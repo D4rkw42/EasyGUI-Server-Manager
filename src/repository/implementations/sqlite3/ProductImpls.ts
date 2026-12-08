@@ -81,6 +81,32 @@ class SQLite3ProductSearchRepository implements IProductSearchRepository {
             isActivated: product.is_activated
         }))
     }
+
+    FindProductByInstallID(installID: string): Product | null {
+        // Comando de busca no banco de dados
+
+        let productST = sqlite3db.DB.prepare(`
+            SELECT * FROM Products
+            WHERE install_id = ?;    
+        `)
+
+        let productInfo = productST.get(installID) as IProductModel | undefined
+
+        if (!productInfo) {
+            return null
+        }
+
+        let product = new Product({
+            buildID: productInfo.build_id,
+            ownerId: productInfo.owner_id,
+            projectName: productInfo.project_name,
+            installID: productInfo.install_id,
+            fingerprint: productInfo.fingerprint,
+            isActivated: productInfo.is_activated
+        })
+
+        return product
+    }
 }
 
 export { SQLite3ProductManagementRepository, SQLite3ProductSearchRepository }
