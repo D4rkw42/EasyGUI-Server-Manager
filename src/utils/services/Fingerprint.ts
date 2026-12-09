@@ -18,6 +18,7 @@ class Fingerprint {
         let fpTestLength = fingerprintTest.length
 
         let safeLength = (fpOriginalLength > fpTestLength)? fpTestLength : fpOriginalLength
+        let largerLength = (fpOriginalLength < fpTestLength)? fpTestLength : fpOriginalLength
 
         let similar = 0
 
@@ -27,7 +28,7 @@ class Fingerprint {
             }
         }
 
-        return similar / safeLength
+        return similar / largerLength
     }
 }
 
