@@ -12,7 +12,7 @@ interface IPayloadSearchRepository {
      * @param productinstallID ``string`` O id de instalação do produto ao qual o payload pertence.
      * @returns ``IPayload`` se o payload existir ou ``null`` caso o produto não tenha payload ou não exista.
      */
-    FindPayloadByinstallID(productinstallID: string): IPayloadModel | null
+    FindPayloadByInstallID(productinstallID: string): IPayloadModel | null
 }
 
 // Gerenciamento de payloads

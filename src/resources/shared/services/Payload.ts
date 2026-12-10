@@ -117,7 +117,7 @@ function GeneratePayloadToken(payload: IPayload, privateKey: string): string {
  * @param publicKey ``string`` A chave pública para análise.
  * @returns ``boolean`` Se o payload é válido.
  */
-function ValidatePayload(payload: IPayload, token: string, publicKey: string): boolean {
+function ValidatePayload(payload: IPayload, algorithm: string, encoding: BufferEncoding, token: string, publicKey: string): boolean {
     payload = NormalizePayloadShape(payload)
 
     let content = JSON.stringify(payload)
@@ -128,10 +128,10 @@ function ValidatePayload(payload: IPayload, token: string, publicKey: string): b
         throw new Error("Chave pública inválida.")
     }
 
-    let algorithm = NULL_METHOD_ALGORITHMS.includes(payload.algorithm as string)? null : payload.algorithm
+    let algorithmConfig = NULL_METHOD_ALGORITHMS.includes(algorithm)? null : algorithm
 
     try {
-        return crypto.verify(algorithm, Buffer.from(content), publicKey, Buffer.from(token, payload.encoding))
+        return crypto.verify(algorithmConfig, Buffer.from(content), publicKey, Buffer.from(token, encoding))
     } catch {
         throw new Error("Chaves e algoritmo são incompatíveis.")
     }

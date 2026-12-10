@@ -157,7 +157,7 @@ class ActivateAppService {
 
         // Valida se já não existe um payload para esse identificador de instalação
 
-        let payloadSearch = this.payloadSearchRepository.FindPayloadByinstallID(props.installID)
+        let payloadSearch = this.payloadSearchRepository.FindPayloadByInstallID(props.installID)
 
         if (payloadSearch) {
             throw new ServerException(ActivateAppServiceException.ProductInstallationAlreadyExists, {

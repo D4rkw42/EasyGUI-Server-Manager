@@ -1,4 +1,4 @@
-// Controlador de requisições HTTP do serviço "Refresh Payload"
+// Definição do serviço para renovação de credenciais do app
 
 import { ILicenseSearchRepository } from "@repository/License.repository.js"
 import { IPayloadSearchRepository, IPayloadManagementRepository } from "@repository/Payload.repository.js"
@@ -86,12 +86,12 @@ class RefreshPayloadService {
 
         // Valida o payload recebido com o token salvo no servidor
 
-        let payload = this.payloadSearchRepository.FindPayloadByinstallID(props.installID) as IPayloadModel;
+        let payload = this.payloadSearchRepository.FindPayloadByInstallID(props.installID) as IPayloadModel;
         let license = this.licenseSearchRepository.FindLicenseByProduct(product) as License
 
         let token = payload.token;
 
-        let isValid = ValidatePayload(props.payload, token, license.secrets.publicKey)
+        let isValid = ValidatePayload(props.payload, payload.algorithm, payload.encoding as BufferEncoding, token, license.secrets.publicKey)
 
         if (!isValid) {
             throw new ServerException(RefreshPayloadServiceException.InvalidPayload, {
