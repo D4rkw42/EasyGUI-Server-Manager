@@ -17,7 +17,7 @@ import Product from "@resources/types/Product.js"
 
 // Exceções do serviço "Refresh Payload"
 enum RefreshPayloadServiceException {
-    ProductNotExists,
+    ProductNotExists = 5401,
     ProductNotActivated,
     InvalidPayload,
     ProductServerMismatch,

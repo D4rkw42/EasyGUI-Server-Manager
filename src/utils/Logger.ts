@@ -8,7 +8,7 @@ import { OpenJsonConfig } from "@utils/Config.js"
  */
 interface ILoggerInfo {
     origin?: string
-    exception?: string
+    exception?: number
     content: string
 }
 
@@ -41,13 +41,13 @@ class Logger {
         fs.writeFileSync(process.env.LOG_DIR + this.target, log + "\n", { flag: "a+" })
     }
 
-    static FormatLog(origin: string, content: string, exception?: string): string {
+    static FormatLog(origin: string, content: string, exception?: number): string {
         let config = OpenJsonConfig("config.json")
         
         let time = DateTime.local().setLocale(config.locale as string).setZone(config.timezone as string)
         let timestamp = time.toFormat("dd/MM/yyyy H:mm:ss")
     
-        return `[${timestamp}] [${origin}]${exception? ` [${exception}]` : ""}: ${content}`
+        return `[${timestamp}] [${origin}]${exception? ` [ERR:${exception}]` : ""}: ${content}.`
     }
 }
 

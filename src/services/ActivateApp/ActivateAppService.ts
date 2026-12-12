@@ -25,7 +25,7 @@ import { OpenJsonConfig } from "@utils/Config.js"
  */
 
 enum ActivateAppServiceException {
-    UserNotRegistered,
+    UserNotRegistered = 5301,
     UserAndProductMismatch,
     ProductAlreadyActivated,
     InvalidProductKey,

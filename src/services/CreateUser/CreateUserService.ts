@@ -8,7 +8,7 @@ import ServerError from "@utils/Exception/ServerException.js"
  * Códigos de Erros locais retornados pelo servico ``CreateUser``
  */
 enum CreateUserServiceException {
-    EmailAlreadyRegistered,
+    EmailAlreadyRegistered = 5101,
     UnexpectedError
 }
 

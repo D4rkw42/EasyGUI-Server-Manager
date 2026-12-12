@@ -20,7 +20,7 @@ class ServerException extends Error {
      * @returns ``string``
      */
     get Formated(): string {
-        return `${this.description.message}${this.description.cause? " Motivo:\n" + this.description.cause : ""}`
+        return `${this.exception? "[ERR:" + this.exception + "] " : ""}${this.description.message}.${this.description.cause? " Motivo: " + this.description.cause : ""}.`
     }
 }
 

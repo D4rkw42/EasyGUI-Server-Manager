@@ -1,6 +1,9 @@
 import fs from "node:fs"
 import Database from "better-sqlite3"
 
+import LaunchServerException from "@utils/LaunchServerException.js"
+import ExceptionList from "@utils/Exception/ExceptionList.js"
+
 /**
  * Configurações do Banco de Dados
  */ 
@@ -29,16 +32,9 @@ class SQLite3DB {
         }
 
         // cria um banco de dados novo
-        try {
-            fs.mkdirSync(database_path, { recursive: true })
-            fs.writeFileSync(database_path + database_name, "")
-        } catch (err: unknown) {
-            if (err instanceof Error) {
-                throw new Error("Unable to create database", { cause: err.message })
-            }
 
-            throw new Error("Unable to create database: unexpected error")
-        }
+        fs.mkdirSync(database_path, { recursive: true })
+        fs.writeFileSync(database_path + database_name, "")
     }
 
     /**
@@ -47,7 +43,10 @@ class SQLite3DB {
      */
     get DB(): Database.Database {
         if (!this.configured) {
-            throw new Error("Database not configured yet.")
+            LaunchServerException("DatabaseSystem:SQLite3", ExceptionList.DatabaseNotConfigured, {
+                message: "Recurso indisponível",
+                cause: "O banco de dados não foi inicializado"
+            })
         }
 
         return this.db
@@ -76,7 +75,7 @@ class SQLite3DB {
             // Executa cada migration por vez
             for (let filename of files) {
                 let migration = this.ReadSQLFile("migrations/" + filename)
-                this.DB.exec(migration)
+                this.DB.exec(migration!)
             }
         } catch (err: unknown) {
             if (err instanceof Error) {
@@ -92,24 +91,26 @@ class SQLite3DB {
      * 
      * @param filename O nome do arquivo
      * @returns ``string`` O conteúdo do arquivo4
-     * @throws ``Error`` Banco de dados não configurado
+     * @throws ``ServerException`` Banco de dados não configurado
      */ 
-    ReadSQLFile(filename: string): string {
-        if (!this.configured) {
-            throw new Error("Database not configured yet.")
-        }
-
+    ReadSQLFile(filename: string): string | undefined {
         let SQLInstructionsPath = process.env.SQL_INSTRUCTIONS_PATH
+        let SQLInstructionFile = SQLInstructionsPath + filename
 
         try {
-            let instruction = fs.readFileSync(SQLInstructionsPath + filename)
+            let instruction = fs.readFileSync(SQLInstructionFile)
             return String(instruction)
         } catch (err: unknown) {
             if (err instanceof Error) {
-                throw new Error("Unable to read SQL File instructions.", { cause: err.message })
+                LaunchServerException("System:SQLite3", ExceptionList.FileReadingFailure, { 
+                    message: `Não foi possível ler o arquivo SQL especificado (${SQLInstructionFile})`,
+                    cause: err.message
+                 })
             }
 
-            throw new Error("Unable to read SQL File instructions: unexpected error.")
+            LaunchServerException("System:SQLite3", ExceptionList.UnexpectedError, { 
+                message: `Erro inesperado ao ler o arquivo SQL (${SQLInstructionFile})`
+             })
         }
     }
 
@@ -118,22 +119,18 @@ class SQLite3DB {
      */
     private CheckConfigurations() {
         let configurations = ["SQL_INSTRUCTIONS_PATH", "DATABASE_PATH", "DATABASE_NAME"]
-        let errors = 0
 
         for (let id of configurations) {
             let config = process.env[id]
 
-            if (config === undefined) {
-                console.log(`Missing environment configuration for database: ${id}.`)
-                errors++
-            } else if (config === "") {
-                console.log(`Invalid environment configuration for database: ${id}.`)
-                errors++
+            if (config !== undefined && config !== "") {
+                continue
             }
-        }
 
-        if (errors !== 0) {
-            throw new Error()
+            LaunchServerException("DatabaseSystem:SQLite3", ExceptionList.IncompleteDatabaseConfiguration, {
+                message: "Não é possível realizar a inicialização do SQLite3",
+                cause: `A definição ${id} é inválida`
+            })
         }
 
         this.configured = true

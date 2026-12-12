@@ -18,7 +18,7 @@ import { OpenJsonConfig } from "@utils/Config.js"
  * Códigos de Erros locais retornados pelo servico ``CreateProduct``
  */
 enum CreateProductServiceException {
-    EmailNotRegistered,
+    EmailNotRegistered = 5201,
     UnexpectedError
 }
 
